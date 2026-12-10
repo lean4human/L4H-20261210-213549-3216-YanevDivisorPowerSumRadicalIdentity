@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213549-3216-YanevDivisorPowerSumRadicalIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $x$, let $\\sigma_k(x)=\\sum_{d\\mid x}d^k$, where the sum is over positive divisors. Write $\\sigma=\\sigma_1$ (OEIS A000203) and let $\\operatorname{rad}(x)=\\prod_{p\\mid x,\\ p\\ \\mathrm{prime}}p$ be the product of the distinct prime divisors of $x$ (OEIS A007947). The empty product is $1$.\n\nProve Yanev’s conjecture that for every pair of positive integers $n,m$,\n$$\n\\sigma_m(n)=\n\\frac{\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr)}\n     {\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)}.\n$$\n\nThe denominator is positive because its argument is positive and $1$ is a divisor. The Lean target states the equivalent identity obtained by multiplying both sides by the denominator.\n$$\n\\sigma_m(n)\\,\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)\n=\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr).\n$$",
+          "title": "Yanev’s divisor-power sum identity using the radical",
+          "value": "The identity expresses every positive divisor-power sum through ordinary divisor sums and the product of the distinct prime factors of the input."
+        },
+        "zh": {
+          "statement": "对正整数 $x$，记 $\\sigma_k(x)=\\sum_{d\\mid x}d^k$，其中求和遍历 $x$ 的正约数。记 $\\sigma=\\sigma_1$（OEIS A000203），并以 $\\operatorname{rad}(x)=\\prod_{p\\mid x,\\ p\\ \\mathrm{prime}}p$ 表示 $x$ 的根基，即所有不同素因子的乘积（OEIS A007947）。空积为 $1$。\n\n证明 Yanev 的猜想。对任意正整数 $n,m$，有\n$$\n\\sigma_m(n)=\n\\frac{\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr)}\n     {\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)}.\n$$\n\n分母的自变量为正整数，且 $1$ 是它的约数，因此分母为正。Lean 目标采用等式两边乘以分母后得到的等价形式。\n$$\n\\sigma_m(n)\\,\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)\n=\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr).\n$$",
+          "title": "Yanev 的约数幂和与根基恒等式",
+          "value": "该恒等式用普通约数和以及输入整数的不同素因子之积，表示任意正整数阶的约数幂和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Velin Yanev"
+        ],
+        "locator": "OEIS A023887, FORMULA, Velin Yanev’s conjecture dated 24 August 2017",
+        "path": "README.md",
+        "prior_credit": "Velin Yanev proposed the general identity. Olivier Gérard is credited as the author of the OEIS sequence entry.",
+        "revision": "3ce14f096a54ff02deda788fe2495a83d67acabd",
+        "sha256": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647"
+      },
+      "state": "preparing",
+      "target_digest": "573e22e9f1b019bbab9f05f6a294d72b29d402f2ac2465c31413829586b913ed"
+    }
+  }
 }
