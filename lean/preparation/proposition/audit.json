@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input one the radical is the empty product and the sole positive divisor is one, giving the stated conventions.",
+      "clause": "divisor-sums-and-radical",
+      "conclusion": "The two sides apply sigma at the source indices and take the radical only of the base n.",
+      "definitions": "For a positive input, the indexed sigma sums powers over its positive divisors. Index one gives the ordinary divisor sum and the radical is the product of its distinct prime divisors.",
+      "dependencies": "Mathlib supplies the scoped ArithmeticFunction sigma and the natural radical, characterized by its product over prime factors.",
+      "hypotheses": "Positive input makes the radical a positive product and places divisor enumeration in the positive-integer convention used by OEIS.",
+      "nonvacuity": "Input two has the two positive divisors one and two. At exponent two their powers sum to five and the radical is two.",
+      "quantifiers": "The divisor functions and radical apply to the arbitrary positive input and the divisor powers use the exponent quantified in the target.",
+      "scope_and_credit": "A000203 and A007947 specify the two ordinary arithmetic functions in Velin Yanev’s conjecture. Olivier Gérard authored the sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both one as a base and one as an exponent are covered, and zero is outside the source domain in either position.",
+      "clause": "arbitrary-positive-naturals",
+      "conclusion": "Every positive pair must satisfy the displayed identity, with the ordinary divisor sum at index one.",
+      "definitions": "Natural subtraction gives the usual predecessor of the positive exponent. Both powers use natural exponents.",
+      "dependencies": "The natural-number binders, order, powers and predecessor in Target.lean implement the positive-integer domain in the source.",
+      "hypotheses": "The two implications enforce exactly the strict positivity of n and m from the 24 August 2017 OEIS entry.",
+      "nonvacuity": "The pair with base two and exponent two satisfies both guards and exercises a radical greater than one and a nonzero predecessor.",
+      "quantifiers": "The two universal natural-number binders are independent and range over every ordered pair satisfying the two positivity guards.",
+      "scope_and_credit": "The original FORMULA entry states the free positive exponent separately from the diagonal sequence defined in the NAME section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the denominator is the divisor sum of one and the numerator is the ordinary divisor sum of the base.",
+      "clause": "original-quotient",
+      "conclusion": "The ordinary divisor sum of the base to the given exponent times the radical to its predecessor is the numerator. The radical power alone supplies the denominator.",
+      "definitions": "For a positive input, the indexed sigma sums powers over its positive divisors. Index one gives the ordinary divisor sum and the radical is the product of its distinct prime divisors.",
+      "dependencies": "The source quotient is ordinary exact division. The equality in Mathlib naturals expresses its exactness by multiplying through by the positive denominator.",
+      "hypotheses": "The positive base gives a positive radical power. The term from the divisor one ensures that the ordinary divisor sum in the denominator is positive.",
+      "nonvacuity": "At base two and exponent two the quotient is fifteen over three, the divisor-square sum of five.",
+      "quantifiers": "Velin Yanev asserts the ratio for all positive n and all positive m, as the two independent target binders require.",
+      "scope_and_credit": "OEIS A023887 FORMULA credits the general quotient to Velin Yanev. The frozen assertion has that full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base one the radical and all its powers equal one. Both divisor sums are sums over the singleton divisor set of one.",
+      "clause": "cleared-denominator",
+      "conclusion": "Multiplication by the denominator gives exactly the Lean equality. Dividing by that nonzero factor gives the same exact quotient.",
+      "definitions": "The denominator is the ordinary divisor sum of the radical power at the predecessor of m, represented by sigma at index one.",
+      "dependencies": "The frozen theorem statement uses the Mathlib natural radical. Nat.radical_eq_prod_primeFactors identifies it with the upstream product over prime factors.",
+      "hypotheses": "The radical of a positive base is positive and so is its predecessor power. The positive divisors include one.",
+      "nonvacuity": "At base two and exponent two, five times three equals fifteen, which is the ordinary divisor sum of eight.",
+      "quantifiers": "For every pair in the positive source domain, the same positive-denominator argument justifies the transformation.",
+      "scope_and_credit": "Trureturing Blueprint Theorem 1.1 and its fixed Lean result prove the entire cleared identity for the original domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48061907e2637b50a909e182f4661309bf73ec790ff6247b80d82bd991a5a371",
+  "repository": "lean4human/L4H-20261210-213549-3216-YanevDivisorPowerSumRadicalIdentity",
+  "reviewer_operation": "site-review-4VBdXpri2muaQgfsfE4uMhj-HPpoXTm3UtZmcs3Wi94",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 24 August 2017 FORMULA entry states one quotient identity under two independent positivity conditions. The frozen manuscript preserves both conditions and defines the divisor-power sum, ordinary divisor sum, and radical. Its second display multiplies by the positive denominator, which is the equality in Target.lean. Every original obligation is accounted for by the four source and Lean anchors.",
+  "source_digest": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647",
+  "target_id": "proposition"
+}

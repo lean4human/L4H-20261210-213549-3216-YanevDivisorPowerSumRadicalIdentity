@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $x$, let $\\sigma_k(x)=\\sum_{d\\mid x}d^k$, where the sum is over positive divisors. Write $\\sigma=\\sigma_1$ (OEIS A000203) and let $\\operatorname{rad}(x)=\\prod_{p\\mid x,\\ p\\ \\mathrm{prime}}p$ be the product of the distinct prime divisors of $x$ (OEIS A007947). The empty product is $1$.",
+      "id": "divisor-sums-and-radical",
+      "lean_fragment": "σ m n * σ 1 (UniqueFactorizationMonoid.radical n ^ (m - 1)) =\n      σ 1 (n ^ m * UniqueFactorizationMonoid.radical n ^ (m - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variables $n,m$ are arbitrary positive integers. Exponentiation and the predecessor $m-1$ are taken in the natural numbers.",
+      "id": "arbitrary-positive-naturals",
+      "lean_fragment": "∀ n m : ℕ, 0 < n → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Yanev’s conjecture that for every pair of positive integers $n,m$,\n$$\n\\sigma_m(n)=\n\\frac{\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr)}\n     {\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)}.\n$$",
+      "id": "original-quotient",
+      "lean_fragment": "∀ n m : ℕ, 0 < n → 0 < m →\n    σ m n * σ 1 (UniqueFactorizationMonoid.radical n ^ (m - 1)) =\n      σ 1 (n ^ m * UniqueFactorizationMonoid.radical n ^ (m - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator is positive because its argument is positive and $1$ is a divisor. The Lean target states the equivalent identity obtained by multiplying both sides by the denominator.\n$$\n\\sigma_m(n)\\,\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)\n=\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr).\n$$",
+      "id": "cleared-denominator",
+      "lean_fragment": "σ m n * σ 1 (UniqueFactorizationMonoid.radical n ^ (m - 1)) =\n      σ 1 (n ^ m * UniqueFactorizationMonoid.radical n ^ (m - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ce14f096a54ff02deda788fe2495a83d67acabd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete identity by multiplying by the positive denominator, and the fixed Trureturing theorem proves it for every positive input and every positive exponent.",
+      "credit": "Velin Yanev proposed the general identity in OEIS A023887 on 24 August 2017. Olivier Gérard authored the sequence entry. Trureturing supplied the later formal proof of the general identity.",
+      "motivation": "The conjecture expresses the sum of any positive power of the divisors of a positive integer using ordinary divisor sums and the product of its distinct prime factors.",
+      "statement": "For a positive integer $x$, let $\\sigma_k(x)=\\sum_{d\\mid x}d^k$, where the sum is over positive divisors. Write $\\sigma=\\sigma_1$ (OEIS A000203) and let $\\operatorname{rad}(x)=\\prod_{p\\mid x,\\ p\\ \\mathrm{prime}}p$ be the product of the distinct prime divisors of $x$ (OEIS A007947). The empty product is $1$.\n\nProve Yanev’s conjecture that for every pair of positive integers $n,m$,\n$$\n\\sigma_m(n)=\n\\frac{\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr)}\n     {\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)}.\n$$\n\nThe denominator is positive because its argument is positive and $1$ is a divisor. The Lean target states the equivalent identity obtained by multiplying both sides by the denominator.\n$$\n\\sigma_m(n)\\,\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)\n=\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr).\n$$",
+      "title": "Yanev’s divisor-power sum identity using the radical"
+    },
+    "zh": {
+      "contribution": "Lean 目标将原式两边同乘正分母来表达完整恒等式。固定版本的 Trureturing 定理证明了任意正整数底数和指数下的结论。",
+      "credit": "Velin Yanev 于 2017 年 8 月 24 日在 OEIS A023887 提出一般猜想。Olivier Gérard 是数列条目的作者。Trureturing 后来给出一般恒等式的形式化证明。",
+      "motivation": "这个猜想用普通约数和及不同素因子之积表示约数幂和，适用于每个正整数及每个正整数指数。",
+      "statement": "对正整数 $x$，记 $\\sigma_k(x)=\\sum_{d\\mid x}d^k$，其中求和遍历 $x$ 的正约数。记 $\\sigma=\\sigma_1$（OEIS A000203），并以 $\\operatorname{rad}(x)=\\prod_{p\\mid x,\\ p\\ \\mathrm{prime}}p$ 表示 $x$ 的根基，即所有不同素因子的乘积（OEIS A007947）。空积为 $1$。\n\n证明 Yanev 的猜想。对任意正整数 $n,m$，有\n$$\n\\sigma_m(n)=\n\\frac{\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr)}\n     {\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)}.\n$$\n\n分母的自变量为正整数，且 $1$ 是它的约数，因此分母为正。Lean 目标采用等式两边乘以分母后得到的等价形式。\n$$\n\\sigma_m(n)\\,\\sigma\\bigl(\\operatorname{rad}(n)^{m-1}\\bigr)\n=\\sigma\\bigl(n^m\\,\\operatorname{rad}(n)^{m-1}\\bigr).\n$$",
+      "title": "Yanev 的约数幂和与根基恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213549-3216-YanevDivisorPowerSumRadicalIdentity",
+  "review_scope": {
+    "boundary_cases": "The case of input one uses the empty radical product. Exponent one gives power zero and denominator one. Zero inputs and exponents are excluded by the original guards.",
+    "correspondence": {
+      "conclusion": "The divisor-power sum times the ordinary divisor sum of the radical power equals the ordinary divisor sum of the product in the numerator.",
+      "correspondence": "The source ratio and the displayed product identity are equivalent because the denominator is positive. The Lean target is the product identity in natural numbers.",
+      "definitions": "For a positive input, the indexed sigma sums powers over its positive divisors. Index one gives the ordinary divisor sum and the radical is the product of its distinct prime divisors.",
+      "hypotheses": "Both the base and exponent are positive natural numbers. The exponent minus one is the usual predecessor on that domain.",
+      "reviewer": "site-review-4VBdXpri2muaQgfsfE4uMhj-HPpoXTm3UtZmcs3Wi94",
+      "scope": "The frozen target is the complete original general conjecture. It includes all positive exponents and all positive inputs.",
+      "source_statement": "Velin Yanev’s 24 August 2017 FORMULA entry in OEIS A023887 gives the exact ratio for every positive base and exponent."
+    },
+    "dependencies": "ArithmeticFunction sigma and the natural radical come from Mathlib. The fixed upstream theorem uses the prime factor product spelling of that radical.",
+    "domains": "The quantified natural numbers are restricted to strict positivity. All powers and the predecessor use natural arithmetic.",
+    "nonvacuity": "At base two and exponent two the hypotheses hold. The calculation gives five times three equal to fifteen.",
+    "preparer": "site-publication-3ce14f096a54ff02deda788fe2495a83d67acabd",
+    "reviewer": "site-review-4VBdXpri2muaQgfsfE4uMhj-HPpoXTm3UtZmcs3Wi94",
+    "source_sha256": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647",
+    "target_digest": "573e22e9f1b019bbab9f05f6a294d72b29d402f2ac2465c31413829586b913ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Velin Yanev"
+    ],
+    "locator": "OEIS A023887, FORMULA, Velin Yanev’s conjecture dated 24 August 2017",
+    "path": "README.md",
+    "prior_credit": "Velin Yanev proposed the general identity. Olivier Gérard is credited as the author of the OEIS sequence entry.",
+    "revision": "3ce14f096a54ff02deda788fe2495a83d67acabd",
+    "sha256": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647"
+  },
+  "source_digest": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647",
+  "sources": {
+    "README.md": {
+      "sha256": "f160b3d71acbdc58f915c0fed980f996bd52b588ff0abff8b1283bee19adf647"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ArithmeticFunction.sigma\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 0 < n → 0 < m →\n    σ m n * σ 1 (UniqueFactorizationMonoid.radical n ^ (m - 1)) =\n      σ 1 (n ^ m * UniqueFactorizationMonoid.radical n ^ (m - 1))\n",
+    "state": "preparing",
+    "target_digest": "573e22e9f1b019bbab9f05f6a294d72b29d402f2ac2465c31413829586b913ed"
+  },
+  "target_id": "proposition"
+}
